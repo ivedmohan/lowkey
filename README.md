@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/ivedmohan/lowkey/actions/workflows/ci.yml/badge.svg)](https://github.com/ivedmohan/lowkey/actions/workflows/ci.yml)
 
+Website and downloads: **https://ivedmohan.github.io/lowkey/**
+
 Hold a key, talk, let go: the text appears where your cursor is, in any app. Lowkey is push-to-talk dictation that runs fully on your machine on [TinyASR](https://github.com/dkaraush/tinyasr), Telegram's open-source speech recognition model. 75 languages, ~30–38 MB per language pack, no account, no cloud, no subscription. macOS, Windows and Linux (X11).
 
 ## Install
