@@ -18,7 +18,7 @@ Windows (PowerShell):
 irm https://raw.githubusercontent.com/ivedmohan/lowkey/main/scripts/install.ps1 | iex
 ```
 
-Or download a `.dmg`, `.msi`, `-setup.exe`, `.AppImage` or `.deb` from [Releases](https://github.com/ivedmohan/lowkey/releases). The scripts are short; read them first if you like. `LOWKEY_VERSION=v0.1.0` pins a version, `LOWKEY_DRY_RUN=1` prints what would be downloaded and stops.
+Or download a `.dmg`, `.msi`, `-setup.exe`, `.AppImage`, `.deb` or `.rpm` from [Releases](https://github.com/ivedmohan/lowkey/releases). The scripts are short; read them first if you like. `LOWKEY_VERSION=v0.1.0` pins a version, `LOWKEY_DRY_RUN=1` prints what would be downloaded and stops.
 
 **Builds are not code-signed yet.** What that means:
 
