@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lowkey · hold a key, talk, text appears</title>
+  <meta name="description" content="Push-to-talk dictation that runs fully on your machine. 75 languages, 35 MB per language, no account, no cloud. macOS, Windows, Linux." />
+  <meta property="og:title" content="Lowkey" />
+  <meta property="og:description" content="Hold a key, talk, let go. Local dictation on Telegram's TinyASR. Free and open source." />
+  <link rel="icon" href="assets/icon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <a class="wordmark" href="#">lowkey</a>
+    <nav class="tabs">
+      <a href="#install">Install</a>
+      <a href="#numbers">Numbers</a>
+      <a href="#privacy">Privacy</a>
+      <a href="https://github.com/ivedmohan/lowkey">GitHub</a>
+    </nav>
+    <a class="chip" href="https://github.com/ivedmohan/lowkey/releases/latest" id="version-chip"><span class="dot"></span><span id="version-text">v0.1.0</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Hold a key.<br />Talk. Let go.</h1>
+      <p class="lede">The words land where your cursor is, in any app. Lowkey runs entirely on your machine on <a href="https://github.com/dkaraush/tinyasr">TinyASR</a>, Telegram's open-source speech model. No account, no cloud, no subscription.</p>
+
+      <div class="cta">
+        <a class="btn primary" id="download-btn" href="https://github.com/ivedmohan/lowkey/releases/latest">
+          <span id="download-label">Download</span>
+          <span class="sub" id="download-sub">latest release</span>
+        </a>
+        <a class="btn" href="#install">Other platforms</a>
+      </div>
+      <p class="fine" id="download-fine">Free and open source, Apache-2.0. Builds are not code-signed yet, see <a href="#unsigned">what that means</a>.</p>
+
+      <div class="demo" aria-hidden="true">
+        <div class="pill listening" id="pill">
+          <div class="text"><span class="main" id="demo-main"></span><span class="tail" id="demo-tail"></span><span class="hint" id="demo-hint">Listening…</span></div>
+          <div class="meta">
+            <div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <span class="rec"></span>
+            <span class="timer" id="demo-timer">0:00</span>
+          </div>
+        </div>
+        <div class="demo-caption">The overlay while you hold the key. Final text is typed when you release.</div>
+      </div>
+    </section>
+
+    <section class="shots">
+      <figure><img src="assets/history.png" alt="Lowkey history screen" loading="lazy" /><figcaption>History, local only. Screenshot shows sample data.</figcaption></figure>
+      <figure><img src="assets/languages.png" alt="Lowkey languages screen" loading="lazy" /><figcaption>75 languages in 38 packs of 30 to 38 MB each. Sample data.</figcaption></figure>
+    </section>
+
+    <section id="install" class="cards">
+      <h2>Install</h2>
+      <div class="card">
+        <h3>macOS and Linux</h3>
+        <pre><code id="cmd-sh">curl -fsSL https://raw.githubusercontent.com/ivedmohan/lowkey/main/scripts/install.sh | sh</code><button class="copy" data-copy="cmd-sh">Copy</button></pre>
+        <p>Installs to <code>/Applications/Lowkey.app</code> on macOS, or <code>~/.local/bin/lowkey</code> (AppImage) on Linux. The script is <a href="https://github.com/ivedmohan/lowkey/blob/main/scripts/install.sh">100 lines of POSIX sh</a>.</p>
+      </div>
+      <div class="card">
+        <h3>Windows</h3>
+        <pre><code id="cmd-ps">irm https://raw.githubusercontent.com/ivedmohan/lowkey/main/scripts/install.ps1 | iex</code><button class="copy" data-copy="cmd-ps">Copy</button></pre>
+        <p>Downloads the installer and runs it. SmartScreen will warn once because the build is unsigned: choose "More info", then "Run anyway".</p>
+      </div>
+      <div class="card">
+        <h3>Direct downloads</h3>
+        <ul class="assets" id="asset-list">
+          <li><a href="https://github.com/ivedmohan/lowkey/releases/latest">All files on the releases page</a></li>
+        </ul>
+      </div>
+      <div class="card" id="unsigned">
+        <h3>Not signed yet</h3>
+        <p>macOS: a <code>.dmg</code> opened from the browser shows "cannot be opened because it is from an unidentified developer". Right-click the app, choose Open, confirm once. The install script avoids this. Windows: SmartScreen, see above. Linux: nothing changes.</p>
+        <p>Lowkey needs Microphone access and, on macOS, Accessibility, because listening for a global key and typing into other apps both go through those APIs. It asks on first run.</p>
+      </div>
+    </section>
+
+    <section id="numbers" class="cards">
+      <h2>Measured, not promised</h2>
+      <p class="muted">MacBook Air M4, 2026-12-30, English pack, one 10.43 s clip of synthetic speech. Raw output is committed as <a href="https://github.com/ivedmohan/lowkey/blob/main/bench/results/2026-12-30-macbook-air-m4.txt">bench/results/2026-12-30-macbook-air-m4.txt</a> and anyone can rerun it with <code>lowkey-bench</code>.</p>
+      <div class="stats">
+        <div class="stat"><div class="num">107×</div><div class="label">faster than realtime, full pass on release (4 threads)</div></div>
+        <div class="stat"><div class="num">0.10 s</div><div class="label">of audio before the first words appear</div></div>
+        <div class="stat"><div class="num">120 MB</div><div class="label">resident memory with a language loaded</div></div>
+        <div class="stat"><div class="num">9 MB</div><div class="label">app download; each language is another 30 to 38 MB</div></div>
+      </div>
+      <table>
+        <thead><tr><th>Threads</th><th>Full pass</th><th>Streaming compute</th><th>First words</th><th>RSS</th></tr></thead>
+        <tbody>
+          <tr><td>4</td><td>0.097 s (107× realtime)</td><td>1.070 s for 10.43 s</td><td>after 0.10 s</td><td>120 MB</td></tr>
+          <tr><td>1</td><td>0.234 s (45× realtime)</td><td>1.917 s for 10.43 s</td><td>after 0.10 s</td><td>108 MB</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Speed and memory on one machine, not an accuracy benchmark. For word error rates see TinyASR's <a href="https://dkaraush.github.io/tinyasr/benchmark.html">benchmark page</a>.</p>
+    </section>
+
+    <section id="how" class="cards">
+      <h2>How it works</h2>
+      <div class="card">
+        <ol class="flow">
+          <li>A global key listener notices the hotkey (Fn on macOS, Ctrl+Win on Windows, Right Ctrl on Linux, all changeable).</li>
+          <li>The microphone is opened, audio is resampled to 16 kHz and fed to a TinyASR streaming session. Live text shows in the overlay.</li>
+          <li>On release, a second full-context decode runs over the whole recording and the result is typed into the focused app, or pasted.</li>
+          <li>Text, language and time go into a local SQLite history, 30-day retention by default, off if you want. Audio is never written to disk.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="privacy" class="cards">
+      <h2>Privacy</h2>
+      <div class="card">
+        <ul class="plain">
+          <li>Audio never leaves your machine and is never saved.</li>
+          <li>The only network requests are language-pack downloads from Hugging Face, verified by sha256.</li>
+          <li>No account, no telemetry, no analytics. This page has none either.</li>
+          <li>History is a local SQLite file you can clear or turn off.</li>
+          <li>Apache-2.0. <a href="https://github.com/ivedmohan/lowkey">Read the code.</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Lowkey is a thin app around <a href="https://github.com/dkaraush/tinyasr">TinyASR</a> by Telegram, Apache-2.0.</span>
+    <span><a href="https://github.com/ivedmohan/lowkey/issues">Report a bug</a> · <a href="https://github.com/ivedmohan">@ivedmohan</a></span>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
