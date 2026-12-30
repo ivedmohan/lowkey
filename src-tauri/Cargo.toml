@@ -1,0 +1,43 @@
+[package]
+name = "lowkey"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Hold a key, talk, text lands where your cursor is. Local speech to text on TinyASR."
+authors = ["Ved Mohan"]
+
+[lib]
+name = "lowkey_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+lowkey-core = { path = "../crates/lowkey-core" }
+tauri = { version = "2", features = ["tray-icon", "image-png", "macos-private-api"] }
+tauri-plugin-opener = "2"
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+log = { workspace = true }
+env_logger = "0.11"
+enigo = "0.6"
+arboard = "3"
+rusqlite = { version = "0.37", features = ["bundled"] }
+dirs = "6"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+core-graphics = "0.25"
+core-foundation = "0.10"
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", features = ["NSWindow", "NSResponder", "NSGraphics", "NSPanel", "NSColor"] }
+macos-accessibility-client = "0.0.2"
+
+[features]
+# tauri-action / `tauri build` enable this; it embeds the built frontend instead of loading the dev server.
+custom-protocol = ["tauri/custom-protocol"]
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+rdev = "0.5"

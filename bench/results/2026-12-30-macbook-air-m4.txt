@@ -1,0 +1,16 @@
+# lowkey-bench, 2026-12-30T14:52Z, Apple M4, macOS 26.7.3, rustc 1.93.0
+# clip: bench/audio/en16k.wav (synthetic speech, macOS TTS, 16 kHz mono)
+$ lowkey-bench file en-ru-uk en bench/audio/en16k.wav 4
+pack=en-ru-uk lang=en threads=4 langs=["en", "ru", "uk"] load=125ms audio=10.43s rss_after_load=62MB
+FILE   beam4: 0.097s  (107x realtime)
+  -> Hey, can you push the fix for the disc full alert on checkout tonight? Also, remind me to send the invoice to the client before Friday, and book the dentist for next Tuesday at 4.
+STREAM compute 1.070s for 10.43s audio (10x realtime), partial updates=30, first partial after 0.10s of audio
+  -> Hey, can you push the fix for the disk full alert on checkout tonight? Also, remind me to send the invoice to the client before Friday, and book the dentist for next Tuesday at 4.
+rss_end=120MB
+$ lowkey-bench file en-ru-uk en bench/audio/en16k.wav 1
+pack=en-ru-uk lang=en threads=1 langs=["en", "ru", "uk"] load=71ms audio=10.43s rss_after_load=62MB
+FILE   beam4: 0.234s  (45x realtime)
+  -> Hey, can you push the fix for the disc full alert on checkout tonight? Also, remind me to send the invoice to the client before Friday, and book the dentist for next Tuesday at 4.
+STREAM compute 1.917s for 10.43s audio (5x realtime), partial updates=30, first partial after 0.10s of audio
+  -> Hey, can you push the fix for the disk full alert on checkout tonight? Also, remind me to send the invoice to the client before Friday, and book the dentist for next Tuesday at 4.
+rss_end=108MB

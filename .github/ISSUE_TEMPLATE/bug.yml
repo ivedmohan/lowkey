@@ -1,0 +1,40 @@
+name: Bug report
+description: Something does not work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Hold Fn\n2. Say ...\n3. ..."
+  - type: input
+    id: version
+    attributes:
+      label: Lowkey version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS and version
+      placeholder: "macOS 15.2 on M2 / Windows 11 / Ubuntu 24.04 X11"
+    validations:
+      required: true
+  - type: input
+    id: lang
+    attributes:
+      label: Language pack and hotkey
+      placeholder: "en-ru-uk, Fn"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or error text
+      description: Do not paste transcripts you would not want public.
+      render: text

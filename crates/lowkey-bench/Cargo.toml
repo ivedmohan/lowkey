@@ -1,0 +1,15 @@
+[package]
+name = "lowkey-bench"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Reproducible speed/accuracy numbers for Lowkey's README, plus install and microphone smoke tests"
+publish = false
+
+[dependencies]
+lowkey-core = { path = "../lowkey-core" }
+tinyasr = { workspace = true }
+anyhow = { workspace = true }
+env_logger = "0.11"
+log = { workspace = true }

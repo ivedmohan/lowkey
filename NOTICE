@@ -1,0 +1,18 @@
+Lowkey
+Copyright 2026 Ved Mohan
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes software and uses models developed by Telegram (Dmytro Karaush):
+
+  tinyasr
+    Source:  https://github.com/dkaraush/tinyasr
+    License: Apache License, Version 2.0
+    A copy of the library source is vendored, unmodified, in vendor/tinyasr
+    (pinned commit and update steps in vendor/tinyasr/VENDORED.md; license in vendor/tinyasr/LICENSE).
+
+  TinyASR speech recognition models
+    Source:  https://huggingface.co/TelegramMessenger/TinyASR
+    License: Apache License, Version 2.0
+    The models are not bundled with Lowkey. The app downloads the language packs the user selects
+    from Hugging Face at runtime and verifies each file's sha256 against crates/lowkey-core/catalog.json.

@@ -1,0 +1,19 @@
+[package]
+name = "lowkey-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Engine for Lowkey: TinyASR models, audio capture, streaming recognition"
+
+[dependencies]
+tinyasr = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+log = { workspace = true }
+cpal = "0.18"
+flate2 = "1"
+sha2 = "0.10"
+ureq = "2"
+dirs = "6"
